@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d6a86">
+<meta name="apple-mobile-web-app-title" content="완자 화학">
+<title>완자 화학 진도표</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 124'%3E%3Crect x='38' y='8' width='24' height='40' rx='4' fill='%23eef7fa' stroke='%231b2e38' stroke-width='6'/%3E%3Ccircle cx='50' cy='78' r='38' fill='%2345a9c6' stroke='%231b2e38' stroke-width='6'/%3E%3Crect x='22' y='50' width='56' height='13' fill='%23d6463f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 레이아웃: 휴대폰 한 열 앱 구조. 위에 요약, 가운데 화면, 아래 고정 탭.
+   색: BTB 지시약의 청록을 기본색으로, 이해도는 초록(잘 이해함)과 주황(다시 볼 것), 질문은 페놀프탈레인 분홍. */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --surface-2:#e8eef1; --line:#d3dde1;
+  --fg:#13212a; --muted:#566872;
+  --accent:#1d6a86; --accent-soft:#dbecf2; --on-accent:#ffffff;
+  --good:#23856a; --good-soft:#d6efe5; --on-good:#ffffff;
+  --ok:#8cc4ae; --on-ok:#0f2a21;
+  --review:#b8641a; --review-soft:#fae7d3; --on-review:#ffffff;
+  --ask:#b83d76; --ask-soft:#f7e0eb;
+  --shadow:0 1px 2px rgba(19,33,42,.05),0 6px 20px rgba(19,33,42,.06);
+  --scrim:rgba(10,20,26,.45);
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-h:62px;
+  /* 응원 캐릭터 몰리 */
+  --m-glass:#eef7fa; --m-line:#1b2e38; --m-liquid:#45a9c6; --m-arm:#1b2e38; --m-band:#d6463f; --m-cheek:#f4a3b5; --m-ink:#13212a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e161b; --surface:#152129; --surface-2:#1c2b34; --line:#2a3c46;
+    --fg:#e3ecf0; --muted:#95a8b2;
+    --accent:#5ab0cf; --accent-soft:#16343f; --on-accent:#08171d;
+    --good:#45b98f; --good-soft:#163a2f; --on-good:#06201a;
+    --ok:#2e6b57; --on-ok:#e1f3eb;
+    --review:#e39a52; --review-soft:#3b2816; --on-review:#231405;
+    --ask:#e57aac; --ask-soft:#3a1d2b;
+    --shadow:none; --scrim:rgba(0,0,0,.6);
+    --m-glass:#d4e7ee; --m-line:#0b1419; --m-liquid:#3b9dbb; --m-arm:#cfe2e9; --m-band:#e0574f; --m-cheek:#f09bb0; --m-ink:#0d1a20;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e161b; --surface:#152129; --surface-2:#1c2b34; --line:#2a3c46;
+  --fg:#e3ecf0; --muted:#95a8b2;
+  --accent:#5ab0cf; --accent-soft:#16343f; --on-accent:#08171d;
+  --good:#45b98f; --good-soft:#163a2f; --on-good:#06201a;
+  --ok:#2e6b57; --on-ok:#e1f3eb;
+  --review:#e39a52; --review-soft:#3b2816; --on-review:#231405;
+  --ask:#e57aac; --ask-soft:#3a1d2b;
+  --shadow:none; --scrim:rgba(0,0,0,.6);
+  --m-glass:#d4e7ee; --m-line:#0b1419; --m-liquid:#3b9dbb; --m-arm:#cfe2e9; --m-band:#e0574f; --m-cheek:#f09bb0; --m-ink:#0d1a20;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+p{margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+
+.app{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;gap:18px}
+
+/* 상단 */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:32px}
+
+/* 응원 캐릭터 몰리 */
+.molly{display:block;width:100%;height:auto;overflow:visible}
+.molly .m-glass,.molly .m-rim{fill:var(--m-glass);stroke:var(--m-line);stroke-width:2.5}
+.molly .m-outline{fill:none;stroke:var(--m-line);stroke-width:2.5}
+.molly .m-liquid{fill:var(--m-liquid);opacity:.92}
+.molly .m-band{fill:var(--m-band)}
+.molly .m-band-t{fill:#fff;font:700 9px var(--font);letter-spacing:.1em}
+.molly .m-arm{fill:none;stroke:var(--m-arm);stroke-width:3.5;stroke-linecap:round}
+.molly .m-fist{fill:var(--m-glass);stroke:var(--m-arm);stroke-width:2.5}
+.molly .m-ink{fill:var(--m-ink)}
+.molly .m-ink-line{fill:none;stroke:var(--m-ink);stroke-width:2.6;stroke-linecap:round}
+.molly .m-shine{fill:#fff}
+.molly .m-cheek{fill:var(--m-cheek);opacity:.85}
+.molly .m-bub{fill:#fff;opacity:.85;animation:mbub 2.8s ease-in infinite}
+.molly .m-bub.b2{animation-delay:.9s}
+.molly .m-bub.b3{animation-delay:1.7s}
+.molly .m-wave{animation:mwave 3.2s linear infinite}
+.molly .m-armup{transform-origin:20px 70px;animation:fist 1.6s ease-in-out infinite}
+.molly.mini *{animation:none}
+@keyframes mbub{from{transform:translateY(0);opacity:.85}to{transform:translateY(var(--rise));opacity:0}}
+@keyframes mwave{from{transform:translateX(0)}to{transform:translateX(50px)}}
+@keyframes fist{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pop{from{transform:scale(.95);opacity:.5}to{transform:scale(1);opacity:1}}
+.cheer{display:flex;align-items:center;gap:10px}
+.molly-btn{flex:none;width:84px;padding:0;border:0;background:none;border-radius:14px}
+.molly-btn .molly{animation:bob 2.8s ease-in-out infinite}
+.bubble{position:relative;flex:1;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px 10px;box-shadow:var(--shadow);transform-origin:left center}
+.bubble::before{content:"";position:absolute;left:-8.5px;top:50%;width:15px;height:15px;background:var(--surface);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.bubble p{position:relative;font-weight:600;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.bubble-name{position:relative;display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.bubble.pop{animation:pop .28s ease-out}
+.top h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top .sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:14px}
+.banner .btn{min-height:36px}
+
+/* 공통 블록 */
+.block{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.block-head h2{font-size:16px;font-weight:700}
+.block-head .aside{font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--accent);font-weight:600;font-size:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;text-decoration:none;color:var(--fg)}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.06)}
+.btn-danger{color:var(--review);border-color:var(--review)}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px}
+
+/* 요약 */
+.summary{gap:14px}
+.sum-top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.big{display:flex;align-items:baseline;gap:2px;line-height:1}
+.big-num{font-family:var(--mono);font-weight:600;font-size:56px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big-unit{font-family:var(--mono);font-size:22px;color:var(--muted)}
+.sum-facts{display:flex;flex-direction:column;gap:2px;padding-bottom:6px;font-size:14px}
+.sum-facts b{font-family:var(--mono);font-size:17px}
+.bar{position:relative;height:12px;border-radius:999px;background:var(--surface-2);overflow:visible}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--good);min-width:0}
+.bar-mark{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--fg);border-radius:2px}
+.bar-note{font-size:12px;color:var(--muted)}
+.sum-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--surface-2);color:var(--fg)}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.even{background:var(--accent-soft);color:var(--accent)}
+.pill.late{background:var(--review-soft);color:var(--review)}
+.dday{font-size:13px;color:var(--muted)}
+
+/* 강의 줄 */
+.lrows{display:flex;flex-direction:column}
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.lrows .lrow:first-child{border-top:0}
+.chk{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;color:transparent;padding:0}
+.chk svg{width:18px;height:18px}
+.chk[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.chk:hover{border-color:var(--good)}
+.lmain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;text-align:left}
+.lno{flex:none;width:30px;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--muted);text-align:right}
+.ltext{min-width:0;display:flex;flex-direction:column}
+.lname{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow.is-done .lname{color:var(--muted)}
+.lmeta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:12.5px;color:var(--muted)}
+.lmeta .late{color:var(--review);font-weight:600}
+.lmeta .today{color:var(--accent);font-weight:600}
+.kind{display:inline-block;padding:0 6px;border-radius:4px;font-size:11.5px;font-weight:600;line-height:18px;background:var(--surface-2);color:var(--muted)}
+.kind.k-concept{background:var(--accent-soft);color:var(--accent)}
+.kind.k-prob{background:var(--good-soft);color:var(--good)}
+.kind.k-wrap{background:var(--review-soft);color:var(--review)}
+.lbadges{flex:none;display:flex;align-items:center;gap:6px}
+.lv{width:10px;height:10px;border-radius:50%}
+.lv.good{background:var(--good)} .lv.ok{background:var(--ok)} .lv.review{background:var(--review)}
+.bk{font-size:11px;font-weight:700;color:var(--good);border:1.5px solid var(--good);border-radius:4px;padding:0 4px;line-height:15px}
+.sb{font-size:11px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:4px;padding:0 4px;line-height:15px}
+.sb.full{background:var(--accent);color:var(--surface)}
+.qb{font-size:11px;font-weight:700;color:var(--ask);border:1.5px solid var(--ask);border-radius:4px;padding:0 4px;line-height:15px}
+.qb.answered{background:var(--ask);color:var(--surface)}
+
+.empty{padding:6px 0;color:var(--muted);font-size:14px}
+.next-label{font-size:13px;color:var(--muted)}
+
+/* 진도 지도 */
+.map{display:flex;flex-direction:column;gap:10px}
+.map-row{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
+.map-unit{display:flex;flex-direction:column;align-items:flex-start;padding-top:6px}
+.map-unit b{font-family:var(--mono);font-size:15px;line-height:1}
+.map-unit span{font-size:11px;color:var(--muted)}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.tile{position:relative;width:34px;height:34px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-family:var(--mono);font-weight:600;font-size:12px;display:grid;place-items:center;padding:0}
+.tile.s-good{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.tile.s-ok{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.tile.s-review{background:var(--review);border-color:var(--review);color:var(--on-review)}
+.tile.s-done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.tile.s-today{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tile.s-late{border-style:dashed;border-color:var(--review);color:var(--review)}
+.tile .qdot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--ask);border:2px solid var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);background:var(--surface)}
+.legend i.s-good{background:var(--good);border-color:var(--good)}
+.legend i.s-ok{background:var(--ok);border-color:var(--ok)}
+.legend i.s-review{background:var(--review);border-color:var(--review)}
+.legend i.s-today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.legend i.s-late{border-style:dashed;border-color:var(--review)}
+.legend i.q{border-radius:50%;background:var(--ask);border-color:var(--ask);width:10px;height:10px}
+
+/* 단원 막대 */
+.units{display:flex;flex-direction:column;gap:12px}
+.unit{display:flex;flex-direction:column;gap:5px}
+.unit-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.unit-head b{font-weight:700}
+.unit-head .num{color:var(--muted);font-size:13px;white-space:nowrap}
+.unit-sub{font-size:12.5px;color:var(--muted)}
+.ubar{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.ubar span{display:block;height:100%;background:var(--good);border-radius:999px}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface-2);border-radius:12px;padding:10px 12px}
+button.stat{border:0;text-align:left;width:100%}
+button.stat:hover{background:var(--accent-soft)}
+.stat .k{font-size:12.5px;color:var(--muted)}
+.stat .v{font-family:var(--mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.recent{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.recent li{display:flex;justify-content:space-between;gap:10px}
+.recent ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.recent .d{color:var(--muted);font-size:13px;white-space:nowrap}
+.recent .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.foot{font-size:12.5px;color:var(--muted);text-align:center;padding:4px 8px}
+
+/* 강의 목록 화면 */
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.ugroup{padding:0;gap:0;overflow:hidden}
+.ug-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;background:none;border:0;text-align:left}
+.ug-h{margin:0;font-size:inherit;font-weight:inherit}
+.ug-title{font-size:16px;font-weight:700}
+.ug-head .num{font-size:13px;color:var(--muted)}
+.ug-head svg{width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.ugroup.collapsed .ug-head svg{transform:rotate(-90deg)}
+.ug-body{padding:0 16px 8px}
+.mid-head{font-size:13px;font-weight:700;color:var(--muted);padding:12px 0 4px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.mid-head .num{font-weight:500}
+
+/* 질문 화면 */
+.qcards{display:flex;flex-direction:column;gap:10px}
+.qcard{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface-2);border:0;border-radius:12px;padding:12px 14px;width:100%}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.qcard .qh b{color:var(--fg);font-size:14px}
+.qtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.qtext.q{border-left:3px solid var(--ask);padding-left:10px}
+.qtext.a{border-left:3px solid var(--accent);padding-left:10px}
+.qby{font-size:12px;color:var(--muted)}
+.sumunit{font-size:13px;font-weight:700;color:var(--muted)}
+.sumol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px;font-size:14.5px;word-break:break-word}
+.sumol li::marker{font-family:var(--mono);color:var(--accent)}
+
+/* 설정 */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.field input[type=date],.field input[type=text],.field textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px}
+.field textarea{min-height:88px;resize:vertical;line-height:1.5}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.days button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.days button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.seg{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;padding:0 6px}
+.seg button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.seg.levels button[aria-pressed="true"][data-v="good"]{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.seg.levels button[aria-pressed="true"][data-v="ok"]{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.seg.levels button[aria-pressed="true"][data-v="review"]{background:var(--review);border-color:var(--review);color:var(--on-review)}
+.members{display:flex;flex-wrap:wrap;gap:8px}
+.member{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:14px}
+.offlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.offlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.offlist button{min-height:34px;border:0;background:none;color:var(--review);font-weight:600;padding:0 10px}
+.offadd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.offadd .wide{grid-column:1/-1}
+.note{font-size:13px;color:var(--muted)}
+.warn{font-size:13px;color:var(--review);font-weight:600}
+.planinfo{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 강의 상세 시트 */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:760px;margin:0 auto;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px 18px 0 0;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 0}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-head .code{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sh-head h2{font-size:19px;margin-top:2px}
+.sh-head .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted);margin-top:4px}
+.iconbtn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;padding:0}
+.iconbtn svg{width:18px;height:18px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec > .lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.bigtoggle{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:16px;text-align:left}
+.bigtoggle .box{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.bigtoggle .box svg{width:16px;height:16px}
+.bigtoggle[aria-pressed="true"]{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.bigtoggle[aria-pressed="true"] .box{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.inline-date{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.inline-date input{min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.who-line{font-size:12px;color:var(--muted)}
+.sumlines{display:flex;flex-direction:column;gap:6px}
+.sumline{display:flex;align-items:center;gap:8px}
+.sumline .sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-weight:600;font-size:13px;display:grid;place-items:center}
+.sumline input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px}
+.sh-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.extlink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.extlink svg{width:16px;height:16px}
+
+/* 하단 탭 */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--muted);font-size:12px;font-weight:600}
+.tab svg{width:22px;height:22px}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab .badge{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--ask);color:var(--surface);font-size:11px;line-height:18px;font-family:var(--mono)}
+
+body[data-gate] .tabs{display:none}
+.gate{gap:14px;padding:22px 18px}
+.gate h2{font-size:19px}
+.gate p{font-size:15px}
+.gate-wait{color:var(--muted);text-align:center;padding:24px 0}
+.gate-warn{display:flex;flex-direction:column;gap:10px;background:var(--review-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.gate-url{font-family:var(--mono);font-size:12px;word-break:break-all;user-select:all;color:var(--muted)}
+.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--surface-2);border-radius:10px;padding:8px 8px 8px 12px;font-size:14px}
+.acct b{word-break:break-all}
+.confirm{display:flex;flex-direction:column;gap:10px;background:var(--review-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);transform:translate(-50%,8px);z-index:60;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:640px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <div>
+      <h1>완자 화학 진도표</h1>
+      <p class="sub">최진아 선생님 강의, 56강 39시간 28분</p>
+      </div>
+    </div>
+  </header>
+  <div id="sampleBanner" class="banner" hidden>
+    <span>예시 데이터로 둘러보는 중이에요.</span>
+    <button class="btn" type="button" data-act="clear-sample">예시 지우고 시작하기</button>
+  </div>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="tabs" aria-label="화면 이동">
+  <div class="tabs-in">
+    <button class="tab" type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>홈</button>
+    <button class="tab" type="button" data-go="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>강의</button>
+    <button class="tab" type="button" data-go="qna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></svg>노트<span class="badge" id="qBadge" hidden></span></button>
+    <button class="tab" type="button" data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>일정 설정</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* =========================================================
+   1. 강의 데이터 (강남인강 학습목차 기준, 2026-11-29 확인)
+   ========================================================= */
+const COURSE_URL = "https://edu.ingang.go.kr/NGLMS/1336/highView?lectureCd=KIL0016115";
+const RAW = [
+  [0,"OT","09:03"],
+  [1,"[I-1-01] 화학과 우리 생활 (STEP1-개념)","48:40"],
+  [2,"[I-1-01] 화학과 우리 생활 (STEP2-문제)","14:45"],
+  [3,"[I-1] 화학과 우리 생활 (STEP3-중단원 마무리)","19:03"],
+  [4,"[I-2-01] 몰 (STEP1-개념) ①","44:17"],
+  [5,"[I-2-01] 몰 (STEP1-개념) ②","57:39"],
+  [6,"[I-2-01] 몰 (STEP2-문제) 내신만점문제","46:28"],
+  [7,"[I-2-01] 몰 (STEP2-문제) 실력UP문제","37:44"],
+  [8,"[I-2-02] 화학반응식 (STEP1-개념) ①","56:18"],
+  [9,"[I-2-02] 화학반응식 (STEP1-개념) ②","55:41"],
+  [10,"[I-2-02] 화학반응식 (STEP1-문제) 내신만점문제","41:03"],
+  [11,"[I-2-02] 화학반응식 (STEP2-문제) 실력UP문제","32:58"],
+  [12,"[I-2] 몰과 화학반응식 (STEP3-중단원 마무리) ①","41:33"],
+  [13,"[I-2] 몰과 화학반응식 (STEP4-중단원 마무리) ②","46:16"],
+  [14,"[I-2] 몰과 화학반응식 (STEP5-중단원 마무리) ③","42:12"],
+  [15,"[II-1-01] 화학 결합의 전기적 성질 (STEP1-개념, STEP2-문제)","55:19"],
+  [16,"[II-1-02] 결합의 극성 (STEP1-개념)","54:58"],
+  [17,"[II-1-02] 결합의 극성 (STEP2-문제)","37:28"],
+  [18,"[II-1] 화학 결합과 결합의 구성 (STEP3-중단원 마무리)","53:33"],
+  [19,"[II-2-01] 분자의 구조 (STEP1-개념) ①","37:41"],
+  [20,"[II-2-01] 분자의 구조 (STEP1-개념) ②","40:54"],
+  [21,"[II-2-01] 분자의 구조 (STEP1-문제)","37:15"],
+  [22,"[II-2-02] 분자의 극성과 물질의 성질 (STEP1-개념) ①","46:16"],
+  [23,"[II-2-02] 분자의 극성과 물질의 성질 (STEP1-개념) ②","40:38"],
+  [24,"[II-2-02] 분자의 극성과 물질의 성질 (STEP2-문제)","39:59"],
+  [25,"[II-2] 분자의 구조와 물질의 성질 (STEP3-중단원 마무리)","01:03:27"],
+  [26,"[III-1-01] 화학 평형 (STEP1-개념) ①","42:19"],
+  [27,"[III-1-01] 화학 평형 (STEP1-개념) ②","42:05"],
+  [28,"[III-1-01] 화학 평형 (STEP2-문제)","39:46"],
+  [29,"[III-1-02] 평형 상수와 반응의 진행 방향 (STEP1-개념) ①","41:38"],
+  [30,"[III-1-02] 평형 상수와 반응의 진행 방향 (STEP1-개념) ②","43:35"],
+  [31,"[III-1-02] 평형 상수와 반응의 진행 방향 (STEP2-문제)","56:15"],
+  [32,"[III-1] 화학 평형 (STEP3-중단원 마무리) ①","42:50"],
+  [33,"[III-1] 화학 평형 (STEP3-중단원 마무리) ②","36:52"],
+  [34,"[III-2-01] 화학 평형 이동 (STEP1-개념) ①","51:47"],
+  [35,"[III-2-01] 화학 평형 이동 (STEP1-개념) ②","39:12"],
+  [36,"[III-2-01] 화학 평형 이동 (STEP1-개념) ③","32:39"],
+  [37,"[III-2-01] 화학 평형 이동 (STEP2-문제)","51:56"],
+  [38,"[III-2] 화학 평형 이동 (STEP3-중단원 마무리) ①","36:35"],
+  [39,"[III-2] 화학 평형 이동 (STEP3-중단원 마무리) ②","38:25"],
+  [40,"[IV-1-01] 몰 농도 (STEP1-개념) ①","35:28"],
+  [41,"[IV-1-01] 몰 농도 (STEP1-개념) ②","36:28"],
+  [42,"[IV-1-01] 몰 농도 (STEP2-문제)","47:08"],
+  [43,"[IV-1-02] 물의 자동 이온화와 pH (STEP1-개념)","42:52"],
+  [44,"[IV-1-02] 물의 자동 이온화와 pH (STEP2-문제)","37:51"],
+  [45,"[IV-1] 물의 자동 이온화와 pH (STEP3-중단원 마무리) ①","01:01:37"],
+  [46,"[IV-1] 물의 자동 이온화와 pH (STEP3-중단원 마무리) ②","29:31"],
+  [47,"[IV-2-01] 중화 반응 (STEP1-개념) ①","57:10"],
+  [48,"[IV-2-01] 중화 반응 (STEP1-개념) ②","56:32"],
+  [49,"[IV-2-01] 중화 반응 (STEP1-문제) ①","33:51"],
+  [50,"[IV-2-01] 중화 반응 (STEP2-문제) ②","30:50"],
+  [51,"[IV-2-02] 중화 적정 (STEP1-개념)","38:21"],
+  [52,"[IV-2-02] 중화 적정 (STEP2-문제) ①","25:41"],
+  [53,"[IV-2-02] 중화 적정 (STEP2-문제) ②","14:26"],
+  [54,"[IV-2] 중화 반응 (STEP3-중단원 마무리) ①","01:09:21"],
+  [55,"[IV-2] 중화 반응 (STEP3-중단원 마무리) ②","54:42"]
+];
+const UNIT_ORDER = ["OT","I","II","III","IV"];
+const UNIT_NAME = {OT:"시작하기", I:"I 단원", II:"II 단원", III:"III 단원", IV:"IV 단원"};
+const MID_NAME = {
+  "OT":"오리엔테이션",
+  "I-1":"화학과 우리 생활", "I-2":"몰과 화학반응식",
+  "II-1":"화학 결합의 전기적 성질과 결합의 극성", "II-2":"분자의 구조와 물질의 성질",
+  "III-1":"화학 평형과 평형 상수", "III-2":"화학 평형 이동",
+  "IV-1":"몰 농도, 물의 자동 이온화와 pH", "IV-2":"중화 반응과 중화 적정"
+};
+const KIND_LABEL = {concept:"개념", prob:"문제", wrap:"마무리", ot:"OT"};
+
+function toSec(t){ const p = t.split(":").map(Number); return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1]; }
+const LECTURES = RAW.map(([no, raw, t]) => {
+  if (no === 0) return {no, code:"OT", unit:"OT", mid:"OT", name:"오리엔테이션", step:"OT", kind:"ot", extra:"", sec:toSec(t)};
+  const m = raw.match(/^\[([^\]]+)\]\s*(.+?)\s*\(([^)]*)\)\s*(.*)$/);
+  const code = m[1], parts = code.split("-");
+  const step = m[3].replace(/-/g, " ");
+  const kind = /마무리/.test(step) ? "wrap" : (/개념/.test(step) ? "concept" : "prob");
+  return {no, code, unit:parts[0], mid:parts[0] + "-" + parts[1], name:m[2], step, kind, extra:(m[4] || "").trim(), sec:toSec(t)};
+});
+const TOTAL = LECTURES.length;
+const TOTAL_SEC = LECTURES.reduce((a, l) => a + l.sec, 0);
+const SEC = new Map(LECTURES.map(l => [l.no, l.sec]));
+
+/* =========================================================
+   2. 날짜와 시간 도우미
+   ========================================================= */
+const pad = n => String(n).padStart(2, "0");
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => fmt(new Date());
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return fmt(d); };
+const daysBetween = (a, b) => Math.round((parseD(b) - parseD(a)) / 86400000);
+const WD = ["일","월","화","수","목","금","토"];
+const isDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+function dLong(s){ const d = parseD(s); return `${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`; }
+function dShort(s){ const d = parseD(s); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; }
+function fmtDur(sec){
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  if (h > 0) return m ? `${h}시간 ${m}분` : `${h}시간`;
+  return `${m}분`;
+}
+function weekStart(s){ const d = parseD(s); const back = (d.getDay() + 6) % 7; d.setDate(d.getDate() - back); return fmt(d); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+const lecTitle = l => l.extra ? `${l.name} ${l.extra}` : l.name;
+
+/* =========================================================
+   3. 상태 모양
+   lectures[no] = {done, doneAt, level('good'|'ok'|'review'), book,
+                   sum[3줄], sumAt, q, qAt, a, aAt, updatedAt}
+   settings     = {start, target, days[0~6], off[{from,to,label}],
+                   mode('time'|'count'), rebase{date, done[]}}
+   함께 쓰는 사람은 딸, 엄마, 아빠 세 명이고 누가 썼는지는 기록하지 않습니다.
+   ========================================================= */
+const MEMBERS = ["딸", "엄마", "아빠"];
+const DEFAULT_SETTINGS = {start:"", target:"", days:[1,2,3,4,5], off:[], mode:"time", rebase:null};
+function defaultState(){ return {v:1, lectures:{}, settings:{...DEFAULT_SETTINGS, days:[...DEFAULT_SETTINGS.days], off:[]}, meta:{sample:false}}; }
+function normalize(s){
+  const d = defaultState();
+  if (!s || typeof s !== "object") return d;
+  const st = {...d.settings, ...(s.settings || {})};
+  if (!Array.isArray(st.days)) st.days = [...DEFAULT_SETTINGS.days];
+  st.days = st.days.map(Number).filter(n => n >= 0 && n <= 6);
+  if (!Array.isArray(st.off)) st.off = [];
+  st.off = st.off.filter(o => o && isDate(o.from) && isDate(o.to));
+  if (!isDate(st.start)) st.start = "";
+  if (!isDate(st.target)) st.target = "";
+  if (st.mode !== "count") st.mode = "time";
+  if (!st.rebase || !isDate(st.rebase.date) || !Array.isArray(st.rebase.done)) st.rebase = null;
+  return {v:1, lectures:(s.lectures && typeof s.lectures === "object") ? s.lectures : {}, settings:st, meta:{...d.meta, ...(s.meta || {})}};
+}
+
+/* =========================================================
+   4. 저장소
+   LocalStore: 이 기기 브라우저에만 저장 (파일로 열었을 때 미리보기)
+   FirebaseStore: 가족이 함께 쓰는 Firestore (인터넷 주소로 열었을 때)
+   두 저장소는 모양(init, saveLecture, saveSettings, replaceAll)이 같아서
+   화면 코드는 어느 쪽이든 그대로 씁니다.
+   ========================================================= */
+const LocalStore = (() => {
+  const KEY = "wanja-chem-v1";
+  let mem = null, cb = null;
+  function read(){ try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+  function write(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch(e){} }
+  return {
+    kind: "local",
+    async init(onChange, onStatus){
+      cb = onChange; mem = normalize(read()); onStatus("ok"); cb(mem);
+      try { window.addEventListener("storage", e => { if (e.key === KEY){ mem = normalize(read()); cb(mem); } }); } catch(e){}
+    },
+    async saveLecture(no, patch){
+      const cur = mem.lectures[no] || {};
+      mem.lectures[no] = {...cur, ...patch, updatedAt:Date.now()};
+      write(); cb(mem);
+    },
+    async saveSettings(patch){ mem.settings = {...mem.settings, ...patch}; write(); cb(mem); },
+    async saveMeta(patch){ mem.meta = {...mem.meta, ...patch}; write(); cb(mem); },
+    async replaceAll(next){ mem = normalize(next); write(); cb(mem); }
+  };
+})();
+
+/* Firebase 저장소: 구글 로그인 + Firestore 실시간 동기화
+   progress/{강의번호}  강의별 기록
+   config/settings      일정 설정
+   config/meta          기타
+   누가 읽고 쓸 수 있는지는 Firestore 보안 규칙(가족 세 명 이메일)이 정합니다.
+   아래 설정값은 웹 앱 식별용이라 공개돼도 괜찮습니다. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB9a8fZH14n1WxCdMX-zYYeAIBzOGYG2JU",
+  authDomain: "cindy-chemical-lecture.firebaseapp.com",
+  projectId: "cindy-chemical-lecture",
+  storageBucket: "cindy-chemical-lecture.firebasestorage.app",
+  messagingSenderId: "139653477973",
+  appId: "1:139653477973:web:9649fbde61fd1a8944c6dc"
+};
+const FB_VER = "12.19.0";
+const FB_URL = n => `https://www.gstatic.com/firebasejs/${FB_VER}/firebase-${n}.js`;
+
+const FirebaseStore = (() => {
+  let A, F, auth, db, cb, status, unsubs = [];
+  let data = {lectures:{}, settings:{}, meta:{}}, ready = {};
+  const clean = o => JSON.parse(JSON.stringify(o)); // undefined 값 제거
+  const validId = id => /^\d{1,2}$/.test(String(id)) && Number(id) < TOTAL;
+  const onWriteErr = err => {
+    console.error(err);
+    toast(err && err.code === "permission-denied" ? "저장 권한이 없어요. 가족 계정으로 로그인했는지 확인해 주세요." : "저장하지 못했어요. 인터넷 연결을 확인해 주세요.");
+  };
+  function stop(){ unsubs.forEach(u => { try { u(); } catch(e){} }); unsubs = []; ready = {}; data = {lectures:{}, settings:{}, meta:{}}; }
+  function emit(){
+    if (!(ready.p && ready.s && ready.m)) return;
+    status("ok");
+    cb(normalize({lectures:data.lectures, settings:data.settings, meta:data.meta}));
+  }
+  function listen(){
+    const fail = err => {
+      console.error(err); stop();
+      if (err && err.code === "permission-denied") status("denied"); else status("error", err && err.message);
+    };
+    unsubs.push(F.onSnapshot(F.collection(db, "progress"), snap => {
+      const L = {}; snap.forEach(d => { if (validId(d.id)) L[d.id] = d.data(); });
+      data.lectures = L; ready.p = true; emit();
+    }, fail));
+    unsubs.push(F.onSnapshot(F.doc(db, "config", "settings"), snap => { data.settings = snap.exists() ? snap.data() : {}; ready.s = true; emit(); }, fail));
+    unsubs.push(F.onSnapshot(F.doc(db, "config", "meta"), snap => { data.meta = snap.exists() ? snap.data() : {}; ready.m = true; emit(); }, fail));
+  }
+  const api = {
+    kind: "firebase",
+    user: null,
+    async init(onChange, onStatus){
+      cb = onChange; status = onStatus;
+      try {
+        const [appMod, authMod, fsMod] = await Promise.all([import(FB_URL("app")), import(FB_URL("auth")), import(FB_URL("firestore"))]);
+        A = authMod; F = fsMod;
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        auth = A.getAuth(app);
+        try { auth.languageCode = "ko"; } catch(e){}
+        db = F.getFirestore(app);
+      } catch(err){ console.error(err); status("error", "Firebase를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); return; }
+      A.onAuthStateChanged(auth, user => {
+        api.user = user; stop();
+        if (user){ status("checking"); listen(); } else status("signedOut");
+      });
+    },
+    async signIn(){
+      const p = new A.GoogleAuthProvider();
+      p.setCustomParameters({prompt:"select_account"});
+      try { await A.signInWithPopup(auth, p); }
+      catch(err){
+        if (err && (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request")) return;
+        console.error(err);
+        toast(err && err.code === "auth/popup-blocked" ? "팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요." : "로그인하지 못했어요. 잠시 뒤 다시 해 주세요.");
+      }
+    },
+    async signOut(){ try { await A.signOut(auth); } catch(e){ console.error(e); } },
+    async saveLecture(no, patch){
+      F.setDoc(F.doc(db, "progress", String(no)), {...clean(patch), updatedAt:F.serverTimestamp()}, {merge:true}).catch(onWriteErr);
+    },
+    async saveSettings(patch){ F.setDoc(F.doc(db, "config", "settings"), clean(patch), {merge:true}).catch(onWriteErr); },
+    async saveMeta(patch){ F.setDoc(F.doc(db, "config", "meta"), clean(patch), {merge:true}).catch(onWriteErr); },
+    async replaceAll(next){
+      const n = normalize(next), batch = F.writeBatch(db);
+      const incoming = Object.entries(n.lectures).filter(([id]) => validId(id));
+      const keep = new Set(incoming.map(([id]) => String(id)));
+      Object.keys(data.lectures).forEach(id => { if (!keep.has(id)) batch.delete(F.doc(db, "progress", id)); });
+      for (const [id, r] of incoming){
+        const {updatedAt, ...rest} = r || {};
+        batch.set(F.doc(db, "progress", String(id)), {...clean(rest), updatedAt:F.serverTimestamp()});
+      }
+      batch.set(F.doc(db, "config", "settings"), clean(n.settings));
+      batch.set(F.doc(db, "config", "meta"), clean(n.meta));
+      batch.commit().catch(onWriteErr);
+    }
+  };
+  return api;
+})();
+
+/* 내 컴퓨터에서 파일로 열면(file://) 미리보기 모드, 인터넷 주소로 열면 Firebase 모드 */
+const MODE = location.protocol === "file:" ? "local" : "firebase";
+const Store = MODE === "firebase" ? FirebaseStore : LocalStore;
+let authState = "loading", authError = "";
+
+/* =========================================================
+   5. 일정 계산
+   공부하는 날(요일, 쉬는 기간 제외)에 강의를 순서대로 나눕니다.
+   time: 강의 시간 기준으로 하루 분량을 고르게 / count: 강의 수 기준
+   rebase: 그날까지 들은 강의는 빼고 남은 강의만 그날부터 다시 나눔
+   ========================================================= */
+function offSet(off){
+  const set = new Set();
+  for (const o of off){
+    let d = o.from, guard = 0;
+    while (d <= o.to && guard++ < 400){ set.add(d); d = addDays(d, 1); }
+  }
+  return set;
+}
+function studyDates(start, target, days, off){
+  if (!isDate(start) || !isDate(target) || target < start || !days.length) return [];
+  const skip = offSet(off), out = [];
+  let d = start, guard = 0;
+  while (d <= target && guard++ < 1500){
+    if (days.includes(parseD(d).getDay()) && !skip.has(d)) out.push(d);
+    d = addDays(d, 1);
+  }
+  return out;
+}
+function buildPlan(s){
+  const plan = new Map();
+  let pre = [], start = s.start;
+  if (s.rebase){ pre = s.rebase.done.slice(); if (s.rebase.date > start) start = s.rebase.date; }
+  const pool = LECTURES.map(l => l.no).filter(n => !pre.includes(n));
+  const dates = studyDates(start, s.target, s.days, s.off);
+  if (!dates.length || !pool.length) return {plan, dates, pre, pool, start};
+  const N = dates.length;
+  if (s.mode === "count"){
+    pool.forEach((n, i) => plan.set(n, dates[Math.min(N-1, Math.floor(i * N / pool.length))]));
+  } else {
+    const total = pool.reduce((a, n) => a + SEC.get(n), 0);
+    let cum = 0;
+    pool.forEach(n => {
+      const sec = SEC.get(n);
+      plan.set(n, dates[Math.min(N-1, Math.floor((cum + sec/2) / total * N))]);
+      cum += sec;
+    });
+  }
+  return {plan, dates, pre, pool, start};
+}
+
+/* =========================================================
+   6. 화면 상태
+   ========================================================= */
+let state = null;
+let view = "home";
+let listFilter = "all";
+let collapsed = new Set();
+let collapseInit = false;
+let sheetNo = null;
+let lastFocus = null;
+const drafts = {};
+let resetArmed = false, resetTimer = null;
+let pendingImport = null;
+
+const $ = s => document.querySelector(s);
+const main = $("#view");
+
+const rec = no => state.lectures[no] || {};
+const isDone = no => !!rec(no).done;
+const sumLines = no => { const s = rec(no).sum; return [0,1,2].map(i => Array.isArray(s) ? String(s[i] || "") : ""); };
+const sumCount = no => sumLines(no).filter(x => x.trim()).length;
+/* OT는 교재 풀이와 요약 대상에서 뺌 */
+const needsWork = l => l.no !== 0;
+
+function derive(){
+  const t = today(), s = state.settings;
+  const P = buildPlan(s);
+  let doneN = 0, doneSec = 0;
+  for (const l of LECTURES) if (isDone(l.no)){ doneN++; doneSec += l.sec; }
+  let expected = null, expectedSec = null;
+  if (P.dates.length){
+    expected = P.pre.length; expectedSec = P.pre.reduce((a, n) => a + SEC.get(n), 0);
+    for (const [n, d] of P.plan) if (d <= t){ expected++; expectedSec += SEC.get(n); }
+  }
+  const pendingQ = LECTURES.filter(l => { const r = rec(l.no); return r.q && r.q.trim() && !(r.a && r.a.trim()); }).length;
+  return {t, ...P, doneN, doneSec, expected, expectedSec, pendingQ};
+}
+
+function tileState(l, d){
+  const r = rec(l.no);
+  if (r.done){
+    if (r.level === "good") return "s-good";
+    if (r.level === "ok") return "s-ok";
+    if (r.level === "review") return "s-review";
+    return "s-done";
+  }
+  const p = d.plan.get(l.no);
+  if (p && p === d.t) return "s-today";
+  if (p && p < d.t) return "s-late";
+  return "";
+}
+const STATE_WORD = {"s-good":"완료, 잘 이해함","s-ok":"완료, 보통","s-review":"완료, 다시 볼 것","s-done":"완료","s-today":"오늘 할 강의","s-late":"예정일 지남","":"아직 안 들음"};
+
+/* =========================================================
+   7. 그리기
+   ========================================================= */
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
+};
+
+/* 응원 캐릭터 '몰리': 둥근 플라스크. 몸통의 용액 높이가 전체 진도율과 같습니다.
+   mood: cheer(평소) / happy(앞섬, 오늘 끝, 완강) / fired(밀렸을 때) */
+let mollyUid = 0;
+function mollySVG(pct, mood = "cheer", mini = false){
+  const id = "mb" + (++mollyUid);
+  const p = Math.max(0, Math.min(100, pct || 0));
+  const top = 110 - p / 100 * 70;
+  const wave = `M-50 ${top} q12.5 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V130 H-50 Z`;
+  const rise = Math.max(8, 104 - top);
+  const eyes = mood === "happy"
+    ? `<path class="m-ink-line" d="M34 77 Q39 71 44 77"/><path class="m-ink-line" d="M56 77 Q61 71 66 77"/>`
+    : `<circle class="m-ink" cx="39" cy="76" r="3.8"/><circle class="m-ink" cx="61" cy="76" r="3.8"/><circle class="m-shine" cx="40.3" cy="74.6" r="1.3"/><circle class="m-shine" cx="62.3" cy="74.6" r="1.3"/>`
+      + (mood === "fired" ? `<path class="m-ink-line" d="M32 68 L45 71.5"/><path class="m-ink-line" d="M68 68 L55 71.5"/>` : "");
+  const mouth = mood === "happy" ? `<path class="m-ink" d="M43 83 Q50 93 57 83 Z"/>`
+    : mood === "fired" ? `<path class="m-ink" d="M45.5 85.5 Q50 80 54.5 85.5 Q50 90 45.5 85.5 Z"/>`
+    : `<path class="m-ink-line" d="M44.5 84 Q50 89.5 55.5 84"/>`;
+  return `<svg class="molly${mini ? " mini" : ""}" viewBox="0 0 100 124" aria-hidden="true" focusable="false">
+    <defs><clipPath id="${id}"><circle cx="50" cy="76" r="34"/></clipPath></defs>
+    ${mini ? "" : `<g class="m-armup"><path class="m-arm" d="M20 70 L9 51"/><circle class="m-fist" cx="8" cy="48" r="5.5"/></g>
+    <path class="m-arm" d="M80 82 L91 93"/><circle class="m-fist" cx="92.5" cy="95" r="4.8"/>`}
+    <rect class="m-glass" x="40" y="12" width="20" height="36" rx="3"/>
+    <rect class="m-rim" x="35" y="6" width="30" height="8" rx="3"/>
+    <circle class="m-glass" cx="50" cy="76" r="34"/>
+    <g clip-path="url(#${id})">
+      <g class="m-wave"><path class="m-liquid" d="${wave}"/></g>
+      ${p > 3 && !mini ? `<circle class="m-bub" cx="37" cy="104" r="2.2" style="--rise:-${rise}px"/><circle class="m-bub b2" cx="55" cy="106" r="1.6" style="--rise:-${rise}px"/><circle class="m-bub b3" cx="64" cy="103" r="2" style="--rise:-${rise}px"/>` : ""}
+      <rect class="m-band" x="10" y="49" width="80" height="12"/>
+      ${mini ? "" : `<text class="m-band-t" x="50" y="58.3" text-anchor="middle">열공</text>`}
+    </g>
+    <circle class="m-outline" cx="50" cy="76" r="34"/>
+    ${mini ? "" : `<path class="m-band" d="M83 53 l13 -6 l-3 9 z M83 57.5 l12 4 l-5.5 6 z"/>`}
+    <ellipse class="m-cheek" cx="30.5" cy="85" rx="5" ry="3"/><ellipse class="m-cheek" cx="69.5" cy="85" rx="5" ry="3"/>
+    ${eyes}${mouth}
+  </svg>`;
+}
+function cheerBlock(msg, pct, mood, opts = {}){
+  return `<section class="cheer" aria-label="응원">
+    <button class="molly-btn" type="button" ${opts.noNext ? "tabindex=\"-1\"" : `data-act="cheer-next" aria-label="몰리의 다른 응원 듣기"`}>${mollySVG(pct, mood)}</button>
+    <div class="bubble ${opts.pop ? "pop" : ""}" aria-live="polite"><p>${esc(msg)}</p><span class="bubble-name">몰리</span></div>
+  </section>`;
+}
+/* 지금 상황에 맞는 응원 말. 첫 번째가 가장 중요한 말이고, 몰리를 누르면 다음 말로 넘어갑니다. */
+function cheerLines(d){
+  const out = [];
+  const late = LECTURES.filter(l => !isDone(l.no) && d.plan.get(l.no) && d.plan.get(l.no) < d.t);
+  const now = LECTURES.filter(l => !isDone(l.no) && d.plan.get(l.no) === d.t);
+  const doneToday = LECTURES.filter(l => isDone(l.no) && rec(l.no).doneAt === d.t).length;
+  const noSum = LECTURES.filter(l => needsWork(l) && isDone(l.no) && sumCount(l.no) < 3).length;
+  const review = LECTURES.filter(l => rec(l.no).level === "review").length;
+  const diff = d.expected != null ? d.doneN - d.expected : null;
+  if (d.doneN === TOTAL) out.push(["56강 완강! 이제 화학 마스터 인정이야!", "happy"]);
+  else if (!d.dates.length && !d.doneN) out.push(["시작일과 목표일부터 정해 볼까? 같이 출발하자!", "cheer"]);
+  else {
+    if (late.length) out.push([`${late.length}강 밀렸어. 오늘 하나씩 따라잡아 보자!`, "fired"]);
+    if (now.length === 1) out.push([`오늘은 ${now[0].no}강 ${lecTitle(now[0])}! 열공하자`, "cheer"]);
+    else if (now.length > 1) out.push([`오늘은 ${now.length}강! 하나씩 끝내 보자`, "cheer"]);
+    else if (doneToday) out.push(["오늘 할 강의 끝! 정말 수고했어", "happy"]);
+    if (diff != null && diff > 0) out.push([`계획보다 ${diff}강 앞섰어. 멋지다!`, "happy"]);
+  }
+  if (noSum) out.push([`배운 점 요약을 다 못 쓴 강의가 ${noSum}개 있어. 3줄만 쓰면 끝!`, "cheer"]);
+  if (d.pendingQ) out.push([`답을 기다리는 질문이 ${d.pendingQ}개 있어`, "cheer"]);
+  if (review) out.push([`다시 볼 강의가 ${review}개야. 주말에 한 번 더 보자`, "cheer"]);
+  out.push(["아보가드로수만큼 응원해! 6.02×10²³", "happy"]);
+  out.push(["평형처럼 꾸준하게, 오늘도 한 걸음씩", "cheer"]);
+  out.push(["몰(mol)처럼 차곡차곡 쌓아 가자", "cheer"]);
+  out.push(["모르는 건 질문 칸에 남겨 줘. 엄마 아빠가 답해 줄 거야", "cheer"]);
+  return out;
+}
+let cheerIdx = 0, cheerPop = false;
+
+function lrow(l, d, opts = {}){
+  const r = rec(l.no), done = !!r.done, p = d.plan.get(l.no);
+  let when = "";
+  if (done && r.doneAt) when = `<span>${esc(dShort(r.doneAt))} 완료</span>`;
+  else if (p === d.t) when = `<span class="today">오늘</span>`;
+  else if (p && p < d.t) when = `<span class="late">${esc(dShort(p))} 예정이었어요</span>`;
+  else if (p) when = `<span>${esc(dShort(p))} 예정</span>`;
+  const lv = r.level ? `<span class="lv ${r.level}" role="img" aria-label="이해도 ${LEVEL_LABEL[r.level]}"></span>` : "";
+  const bk = r.book ? `<span class="bk" aria-label="교재 풀이 완료">교재</span>` : "";
+  const sc = sumCount(l.no);
+  const sb = sc ? `<span class="sb ${sc === 3 ? "full" : ""}" aria-label="배운 점 요약 ${sc}줄">요약</span>` : "";
+  const hasQ = r.q && r.q.trim(), hasA = r.a && r.a.trim();
+  const qb = hasQ ? `<span class="qb ${hasA ? "answered" : ""}" aria-label="${hasA ? "질문, 답변 있음" : "질문, 답변 기다림"}">Q</span>` : "";
+  return `<div class="lrow ${done ? "is-done" : ""}">
+    <button class="chk" type="button" data-act="toggle-done" data-no="${l.no}" aria-pressed="${done}" aria-label="${l.no}강 수강 완료">${ICON.check}</button>
+    <button class="lmain" type="button" data-act="open" data-no="${l.no}">
+      <span class="lno">${l.no === 0 ? "OT" : l.no}</span>
+      <span class="ltext"><span class="lname">${esc(lecTitle(l))}</span>
+      <span class="lmeta"><span class="kind k-${l.kind}">${KIND_LABEL[l.kind]}</span><span>${fmtDur(l.sec)}</span>${opts.noWhen ? "" : when}</span></span>
+    </button>
+    <span class="lbadges">${bk}${sb}${qb}${lv}</span>
+  </div>`;
+}
+
+function statusPill(d){
+  const s = state.settings;
+  if (d.doneN === TOTAL) return `<span class="pill good">완강했어요!</span>`;
+  if (!d.dates.length){
+    return `<span class="pill">일정을 정하면 계획 대비 진도가 보여요</span>`;
+  }
+  if (d.t < d.start && !d.pre.length) return `<span class="pill even">${esc(dLong(d.start))} 시작 예정</span>`;
+  const diff = d.doneN - d.expected;
+  if (diff > 0) return `<span class="pill good">계획보다 ${diff}강 앞서 있어요</span>`;
+  if (diff < 0) return `<span class="pill late">계획보다 ${-diff}강 밀렸어요</span>`;
+  return `<span class="pill even">계획대로 가고 있어요</span>`;
+}
+function ddayText(d){
+  const s = state.settings;
+  if (!isDate(s.target) || d.doneN === TOTAL) return "";
+  const n = daysBetween(d.t, s.target);
+  if (n > 0) return `<span class="dday">목표일 ${esc(dLong(s.target))}까지 ${n}일 남음</span>`;
+  if (n === 0) return `<span class="dday">오늘이 목표일이에요</span>`;
+  return `<span class="dday">목표일이 ${-n}일 지났어요</span>`;
+}
+
+function viewHome(d){
+  const s = state.settings;
+  const pct = Math.round(d.doneSec / TOTAL_SEC * 100);
+  const expPct = d.expectedSec != null ? Math.min(100, d.expectedSec / TOTAL_SEC * 100) : null;
+
+  // 오늘 할 강의
+  let todayHtml = "";
+  if (d.doneN === TOTAL){
+    todayHtml = `<p class="empty">56강을 모두 들었어요. 다시 볼 강의와 배운 점은 노트 탭에서 모아 볼 수 있어요.</p>`;
+  } else if (d.dates.length){
+    const late = LECTURES.filter(l => !isDone(l.no) && d.plan.get(l.no) && d.plan.get(l.no) < d.t);
+    const now = LECTURES.filter(l => !isDone(l.no) && d.plan.get(l.no) === d.t);
+    const doneToday = LECTURES.filter(l => isDone(l.no) && rec(l.no).doneAt === d.t);
+    let parts = [];
+    if (late.length) parts.push(`<p class="next-label">밀린 강의 ${late.length}개</p><div class="lrows">${late.map(l => lrow(l, d)).join("")}</div>`);
+    if (now.length) parts.push(`<p class="next-label">오늘 예정</p><div class="lrows">${now.map(l => lrow(l, d, {noWhen:true})).join("")}</div>`);
+    if (!late.length && !now.length){
+      const nextDate = d.dates.find(x => x > d.t && LECTURES.some(l => !isDone(l.no) && d.plan.get(l.no) === x));
+      const head = doneToday.length ? `오늘 할 강의를 다 들었어요.` : (d.dates.includes(d.t) ? `오늘 예정된 강의는 없어요.` : `오늘은 공부하지 않는 날이에요.`);
+      if (nextDate){
+        const nx = LECTURES.filter(l => !isDone(l.no) && d.plan.get(l.no) === nextDate);
+        parts.push(`<p class="empty">${head}</p><p class="next-label">다음 공부일 ${esc(dLong(nextDate))}</p><div class="lrows">${nx.map(l => lrow(l, d, {noWhen:true})).join("")}</div>`);
+      } else parts.push(`<p class="empty">${head}</p>`);
+    }
+    if (doneToday.length && (late.length || now.length)) parts.push(`<p class="next-label">오늘 들은 강의</p><div class="lrows">${doneToday.map(l => lrow(l, d)).join("")}</div>`);
+    todayHtml = parts.join("");
+  } else {
+    const nx = LECTURES.filter(l => !isDone(l.no)).slice(0, 3);
+    todayHtml = `<p class="next-label">다음에 들을 강의</p><div class="lrows">${nx.map(l => lrow(l, d)).join("")}</div>`;
+  }
+
+  // 진도 지도
+  const mapHtml = UNIT_ORDER.map(u => {
+    const ls = LECTURES.filter(l => l.unit === u);
+    const dn = ls.filter(l => isDone(l.no)).length;
+    return `<div class="map-row"><div class="map-unit"><b>${u}</b><span>${dn}/${ls.length}</span></div><div class="tiles">${ls.map(l => {
+      const st = tileState(l, d), r = rec(l.no);
+      const q = r.q && r.q.trim() && !(r.a && r.a.trim()) ? `<span class="qdot" aria-hidden="true"></span>` : "";
+      return `<button class="tile ${st}" type="button" data-act="open" data-no="${l.no}" title="${esc((l.no === 0 ? "OT" : l.no + "강") + " " + lecTitle(l))}" aria-label="${esc((l.no === 0 ? "OT" : l.no + "강") + " " + lecTitle(l) + ", " + STATE_WORD[st])}">${l.no === 0 ? "OT" : l.no}${q}</button>`;
+    }).join("")}</div></div>`;
+  }).join("");
+
+  // 단원별 진행
+  const unitsHtml = UNIT_ORDER.filter(u => u !== "OT").map(u => {
+    const ls = LECTURES.filter(l => l.unit === u);
+    const sec = ls.reduce((a, l) => a + l.sec, 0);
+    const dsec = ls.filter(l => isDone(l.no)).reduce((a, l) => a + l.sec, 0);
+    const dn = ls.filter(l => isDone(l.no)).length;
+    const mids = [...new Set(ls.map(l => l.mid))].map(m => MID_NAME[m]).join(", ");
+    return `<div class="unit"><div class="unit-head"><b>${UNIT_NAME[u]}</b><span class="num">${dn}/${ls.length}강, ${fmtDur(dsec)} / ${fmtDur(sec)}</span></div>
+      <div class="ubar" role="img" aria-label="${UNIT_NAME[u]} ${Math.round(dsec/sec*100)}%"><span style="width:${(dsec/sec*100).toFixed(1)}%"></span></div>
+      <div class="unit-sub">${esc(mids)}</div></div>`;
+  }).join("");
+
+  // 이번 주와 최근 기록
+  const ws = weekStart(d.t), we = addDays(ws, 6);
+  const wk = LECTURES.filter(l => { const r = rec(l.no); return r.done && r.doneAt && r.doneAt >= ws && r.doneAt <= we; });
+  const wkSec = wk.reduce((a, l) => a + l.sec, 0);
+  const review = LECTURES.filter(l => rec(l.no).level === "review").length;
+  const noSum = LECTURES.filter(l => needsWork(l) && isDone(l.no) && sumCount(l.no) < 3).length;
+  const noBook = LECTURES.filter(l => needsWork(l) && isDone(l.no) && !rec(l.no).book).length;
+  const recent = LECTURES.filter(l => isDone(l.no) && rec(l.no).doneAt)
+    .sort((a, b) => (rec(b.no).doneAt).localeCompare(rec(a.no).doneAt) || b.no - a.no).slice(0, 5);
+
+  const lines = cheerLines(d);
+  const [cMsg, cMood] = lines[cheerIdx % lines.length];
+  const pop = cheerPop; cheerPop = false;
+
+  return `
+  ${cheerBlock(cMsg, d.doneSec / TOTAL_SEC * 100, cMood, {pop})}
+  <section class="block summary" aria-label="전체 진도">
+    <div class="sum-top">
+      <div class="big"><span class="big-num">${pct}</span><span class="big-unit">%</span></div>
+      <div class="sum-facts"><div><b>${d.doneN}</b> / ${TOTAL}강 들었어요</div><div class="muted">${fmtDur(d.doneSec)} / ${fmtDur(TOTAL_SEC)}</div></div>
+    </div>
+    <div class="bar" role="img" aria-label="강의 시간 기준 진도 ${pct}%${expPct != null ? `, 오늘까지 계획 ${Math.round(expPct)}%` : ""}">
+      <span class="bar-fill" style="width:${pct}%"></span>
+      ${expPct != null ? `<span class="bar-mark" style="left:${expPct.toFixed(1)}%"></span>` : ""}
+    </div>
+    <p class="bar-note">강의 시간 기준 진도율이에요.${expPct != null ? " 세로선은 오늘까지 들었어야 할 위치예요." : ""}</p>
+    <div class="sum-status">${statusPill(d)}${ddayText(d)}</div>
+    ${!d.dates.length ? `<div class="btnrow"><button class="btn btn-primary" type="button" data-go="settings">일정 정하기</button>${state.meta.sample || d.doneN || MODE !== "local" ? "" : `<button class="btn" type="button" data-act="load-sample">예시로 둘러보기</button>`}</div>` : ""}
+  </section>
+
+  <section class="block" aria-labelledby="hToday">
+    <div class="block-head"><h2 id="hToday">오늘 할 강의</h2><span class="aside">${esc(dLong(d.t))}</span></div>
+    ${todayHtml}
+  </section>
+
+  <section class="block" aria-labelledby="hMap">
+    <div class="block-head"><h2 id="hMap">진도 지도</h2><button class="linkbtn" type="button" data-go="list">강의 목록</button></div>
+    <div class="map">${mapHtml}</div>
+    <div class="legend"><span><i class="s-good"></i>잘 이해함</span><span><i class="s-ok"></i>보통</span><span><i class="s-review"></i>다시 볼 것</span><span><i class="s-today"></i>오늘</span><span><i class="s-late"></i>밀림</span><span><i></i>아직</span><span><i class="q"></i>답 기다리는 질문</span></div>
+  </section>
+
+  <section class="block" aria-labelledby="hUnits">
+    <div class="block-head"><h2 id="hUnits">단원별 진행</h2></div>
+    <div class="units">${unitsHtml}</div>
+  </section>
+
+  <section class="block" aria-labelledby="hWeek">
+    <div class="block-head"><h2 id="hWeek">기록</h2><span class="aside">이번 주 ${esc(dShort(ws))}부터</span></div>
+    <div class="stats">
+      <div class="stat"><div class="k">이번 주 들은 강의</div><div class="v">${wk.length}강</div></div>
+      <div class="stat"><div class="k">이번 주 공부 시간</div><div class="v">${wkSec ? fmtDur(wkSec) : "0분"}</div></div>
+      <button class="stat" type="button" data-act="goto-filter" data-v="nosum"><div class="k">요약 안 쓴 강의</div><div class="v">${noSum}개</div></button>
+      <button class="stat" type="button" data-act="goto-filter" data-v="nobook"><div class="k">교재 안 푼 강의</div><div class="v">${noBook}개</div></button>
+      <button class="stat" type="button" data-go="qna"><div class="k">답 기다리는 질문</div><div class="v">${d.pendingQ}개</div></button>
+      <button class="stat" type="button" data-act="goto-filter" data-v="review"><div class="k">다시 볼 강의</div><div class="v">${review}개</div></button>
+    </div>
+    <p class="note">요약과 교재는 다 들은 강의 중에서 아직 안 한 것만 세요. 누르면 해당 강의 목록으로 가요.</p>
+    ${recent.length ? `<div class="recent"><p class="next-label">최근에 들은 강의</p><ul>${recent.map(l => `<li><span class="t">${l.no === 0 ? "OT" : l.no + "강"} ${esc(lecTitle(l))}</span><span class="d">${esc(dShort(rec(l.no).doneAt))}</span></li>`).join("")}</ul></div>` : ""}
+  </section>
+
+  <p class="foot">${MODE === "local" ? "미리보기 모드라 기록은 이 기기의 브라우저에만 저장돼요." : "딸, 엄마, 아빠가 같은 기록을 실시간으로 함께 봐요."}</p>`;
+}
+
+function viewList(d){
+  const F = [["all","전체"],["left","남은 강의"],["done","완료"],["nosum","요약 안 씀"],["nobook","교재 남음"],["review","다시 볼 것"]];
+  const pass = l => {
+    const r = rec(l.no);
+    if (listFilter === "left") return !r.done;
+    if (listFilter === "done") return !!r.done;
+    if (listFilter === "nosum") return !!r.done && needsWork(l) && sumCount(l.no) < 3;
+    if (listFilter === "nobook") return !!r.done && needsWork(l) && !r.book;
+    if (listFilter === "review") return r.level === "review";
+    return true;
+  };
+  // 처음 목록을 열 때는 다 들은 단원을 접어서 지금 들을 곳이 바로 보이게
+  if (!collapseInit){
+    UNIT_ORDER.forEach(u => { if (LECTURES.filter(l => l.unit === u).every(l => isDone(l.no))) collapsed.add(u); });
+    collapseInit = true;
+  }
+  const groups = UNIT_ORDER.map(u => {
+    const ls = LECTURES.filter(l => l.unit === u);
+    const shown = ls.filter(pass);
+    if (!shown.length) return "";
+    const dn = ls.filter(l => isDone(l.no)).length;
+    const isCol = collapsed.has(u);
+    const mids = [...new Set(shown.map(l => l.mid))];
+    const body = mids.map(m => {
+      const ml = shown.filter(l => l.mid === m);
+      const all = LECTURES.filter(l => l.mid === m);
+      return `${u === "OT" ? "" : `<div class="mid-head"><span>${esc(m)} ${esc(MID_NAME[m])}</span><span class="num">${all.filter(l => isDone(l.no)).length}/${all.length}</span></div>`}<div class="lrows">${ml.map(l => lrow(l, d)).join("")}</div>`;
+    }).join("");
+    return `<section class="block ugroup ${isCol ? "collapsed" : ""}">
+      <h2 class="ug-h"><button class="ug-head" type="button" data-act="collapse" data-unit="${u}" aria-expanded="${!isCol}">
+        <span class="ug-title">${UNIT_NAME[u]}</span><span style="display:flex;align-items:center;gap:8px"><span class="num">${dn}/${ls.length}강</span>${ICON.chev}</span>
+      </button></h2>
+      <div class="ug-body" ${isCol ? "hidden" : ""}>${body}</div>
+    </section>`;
+  }).join("");
+  return `<div class="filters" role="group" aria-label="강의 거르기">${F.map(([k, t]) => `<button class="chip" type="button" data-act="filter" data-v="${k}" aria-pressed="${listFilter === k}">${t}</button>`).join("")}</div>
+  ${groups || `<section class="block"><p class="empty">${{
+    review:"다시 볼 것으로 표시한 강의가 없어요.",
+    nosum:"다 들은 강의는 모두 배운 점 3줄을 썼어요.",
+    nobook:"다 들은 강의는 모두 교재를 풀었어요.",
+    done:"아직 다 들은 강의가 없어요."
+  }[listFilter] || "해당하는 강의가 없어요."}</p></section>`}`;
+}
+
+function qcard(l){
+  const r = rec(l.no);
+  const qPart = r.q && r.q.trim() ? `<div class="qby">질문${r.qAt ? ", " + esc(dShort(r.qAt)) : ""}</div><div class="qtext q">${esc(r.q)}</div>` : "";
+  const aPart = r.a && r.a.trim() ? `<div class="qby">답변${r.aAt ? ", " + esc(dShort(r.aAt)) : ""}</div><div class="qtext a">${esc(r.a)}</div>` : "";
+  return `<button class="qcard" type="button" data-act="open" data-no="${l.no}">
+    <div class="qh"><b>${l.no === 0 ? "OT" : l.no + "강"} ${esc(lecTitle(l))}</b><span>${KIND_LABEL[l.kind]}</span></div>${qPart}${aPart}
+  </button>`;
+}
+function viewQna(d){
+  const hasQ = l => { const r = rec(l.no); return r.q && r.q.trim(); };
+  const hasA = l => { const r = rec(l.no); return r.a && r.a.trim(); };
+  const waiting = LECTURES.filter(l => hasQ(l) && !hasA(l));
+  const answered = LECTURES.filter(l => hasQ(l) && hasA(l)).sort((a, b) => String(rec(b.no).aAt || "").localeCompare(String(rec(a.no).aAt || "")));
+  const review = LECTURES.filter(l => rec(l.no).level === "review");
+  const sums = LECTURES.filter(l => needsWork(l) && sumCount(l.no) > 0);
+  return `
+  <section class="block" aria-labelledby="hWait">
+    <div class="block-head"><h2 id="hWait">답을 기다리는 질문</h2><span class="aside">${waiting.length}개</span></div>
+    ${waiting.length ? `<div class="qcards">${waiting.map(qcard).join("")}</div>` : `<p class="empty">기다리는 질문이 없어요. 강의를 누르면 질문을 남길 수 있어요.</p>`}
+  </section>
+  <section class="block" aria-labelledby="hRev">
+    <div class="block-head"><h2 id="hRev">다시 볼 강의</h2><span class="aside">${review.length}개</span></div>
+    ${review.length ? `<div class="lrows">${review.map(l => lrow(l, d)).join("")}</div>` : `<p class="empty">이해도를 '다시 볼 것'으로 고른 강의가 여기에 모여요.</p>`}
+  </section>
+  <section class="block" aria-labelledby="hSum">
+    <div class="block-head"><h2 id="hSum">배운 점 모아 보기</h2><span class="aside">${sums.length}강</span></div>
+    ${sums.length ? UNIT_ORDER.filter(u => sums.some(l => l.unit === u)).map(u => `<p class="sumunit">${UNIT_NAME[u]}</p><div class="qcards">${sums.filter(l => l.unit === u).map(l => {
+      const lines = sumLines(l.no).filter(x => x.trim());
+      return `<button class="qcard" type="button" data-act="open" data-no="${l.no}">
+        <div class="qh"><b>${l.no}강 ${esc(lecTitle(l))}</b><span>${lines.length < 3 ? `${lines.length}/3줄` : KIND_LABEL[l.kind]}</span></div>
+        <ol class="sumol">${lines.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      </button>`;
+    }).join("")}</div>`).join("") : `<p class="empty">강의마다 남긴 배운 점 3줄이 단원별로 여기에 모여요. 시험 전에 훑어보기 좋아요.</p>`}
+  </section>
+  <section class="block" aria-labelledby="hAns">
+    <div class="block-head"><h2 id="hAns">답이 달린 질문</h2><span class="aside">${answered.length}개</span></div>
+    ${answered.length ? `<div class="qcards">${answered.map(qcard).join("")}</div>` : `<p class="empty">아직 없어요.</p>`}
+  </section>`;
+}
+
+function viewSettings(d){
+  const s = state.settings;
+  const dayBtns = [1,2,3,4,5,6,0].map(n => `<button type="button" data-act="day" data-v="${n}" aria-pressed="${s.days.includes(n)}">${WD[n]}</button>`).join("");
+  const offs = s.off.length ? `<ul class="offlist">${s.off.map((o, i) => `<li><span>${esc(o.label || "쉬는 기간")}: ${esc(dShort(o.from))}${o.to !== o.from ? " ~ " + esc(dShort(o.to)) : ""}</span><button type="button" data-act="off-del" data-i="${i}">삭제</button></li>`).join("")}</ul>` : `<p class="note">시험 기간이나 여행처럼 공부하지 않는 날을 넣으면 그날은 빼고 나눠요.</p>`;
+  let info = "";
+  if (s.start && s.target && s.target < s.start) info = `<p class="warn">목표일이 시작일보다 앞서 있어요. 날짜를 다시 확인해 주세요.</p>`;
+  else if (d.dates.length){
+    const poolSec = d.pool.reduce((a, n) => a + SEC.get(n), 0);
+    const perDay = Math.round(poolSec / d.dates.length / 60);
+    const perLec = (d.pool.length / d.dates.length).toFixed(1);
+    const nw = s => `<span style="white-space:nowrap">${s}</span>`;
+    info = `<div class="planinfo">공부하는 날 ${nw(`<b class="num">${d.dates.length}</b>일`)}에 ${d.pool.length}강을 나눠요. 하루 평균 ${nw(`<b class="num">${perDay}</b>분`)}, 강의로는 약 ${nw(`<b class="num">${perLec}</b>개`)}예요.${d.pool.length > d.dates.length * 2 ? `<br><span class="warn">하루에 2강이 넘어요. 목표일을 늦추거나 공부 요일을 늘리는 걸 생각해 보세요.</span>` : ""}</div>`;
+  } else if (s.start || s.target) info = `<p class="note">시작일, 목표일, 공부 요일을 모두 정하면 일정이 만들어져요.</p>`;
+  const rebaseHtml = s.rebase
+    ? `<p class="note">${esc(dLong(s.rebase.date))}에 남은 강의를 다시 나눴어요. 그때까지 들은 ${s.rebase.done.length}강은 계획에서 뺐어요.</p><div class="btnrow"><button class="btn" type="button" data-act="rebase">오늘부터 다시 나누기</button><button class="btn" type="button" data-act="unrebase">처음 일정으로 되돌리기</button></div>`
+    : `<p class="note">많이 밀렸을 때 쓰세요. 지금까지 들은 강의는 그대로 두고, 남은 강의만 오늘부터 목표일까지 다시 나눠요.</p><div class="btnrow"><button class="btn" type="button" data-act="rebase" ${d.dates.length ? "" : "disabled"}>오늘부터 남은 강의 다시 나누기</button></div>`;
+  return `
+  <section class="block" aria-labelledby="hPlan">
+    <div class="block-head"><h2 id="hPlan">학습 일정</h2></div>
+    <div class="row2">
+      <div class="field"><label for="fStart">시작일</label><input type="date" id="fStart" value="${esc(s.start)}"></div>
+      <div class="field"><label for="fTarget">완강 목표일</label><input type="date" id="fTarget" value="${esc(s.target)}"></div>
+    </div>
+    <div class="field"><span class="lbl">공부하는 요일</span><div class="days" role="group" aria-label="공부하는 요일">${dayBtns}</div></div>
+    <div class="field"><span class="lbl">나누는 방식</span>
+      <div class="seg" style="--n:2" role="group" aria-label="나누는 방식">
+        <button type="button" data-act="mode" data-v="time" aria-pressed="${s.mode === "time"}">강의 시간 기준</button>
+        <button type="button" data-act="mode" data-v="count" aria-pressed="${s.mode === "count"}">강의 수 기준</button>
+      </div>
+      <p class="note">강의 길이가 14분부터 1시간 9분까지 달라서, 시간 기준으로 나누면 하루 공부량이 더 고르게 돼요.</p>
+    </div>
+    ${info}
+  </section>
+
+  <section class="block" aria-labelledby="hOff">
+    <div class="block-head"><h2 id="hOff">쉬는 기간</h2></div>
+    ${offs}
+    <div class="offadd">
+      <div class="field"><label for="fOffFrom">시작</label><input type="date" id="fOffFrom"></div>
+      <div class="field"><label for="fOffTo">끝 (하루면 비워 두기)</label><input type="date" id="fOffTo"></div>
+      <div class="field wide"><label for="fOffLabel">이름</label><input type="text" id="fOffLabel" placeholder="예: 기말고사, 가족 여행" maxlength="30"></div>
+      <button class="btn wide" type="button" data-act="off-add">쉬는 기간 추가</button>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="hRebase">
+    <div class="block-head"><h2 id="hRebase">일정 다시 나누기</h2></div>
+    ${rebaseHtml}
+  </section>
+
+  <section class="block" aria-labelledby="hWho">
+    <div class="block-head"><h2 id="hWho">함께 쓰는 사람</h2><span class="aside">${MEMBERS.length}명</span></div>
+    <div class="members">${MEMBERS.map(m => `<span class="member">${esc(m)}</span>`).join("")}</div>
+    <p class="note">세 사람 모두 체크, 요약, 질문, 답변을 똑같이 쓰고 고칠 수 있어요. 누가 썼는지는 따로 표시하지 않아요. ${MODE === "firebase" ? "보안 규칙으로 이 세 사람의 구글 계정만 들어올 수 있게 막아 두었어요." : "가족 진도표에서는 이 세 사람의 구글 계정으로만 들어올 수 있어요."}</p>
+    ${MODE === "firebase" && Store.user ? `<div class="acct"><span>로그인 계정 <b>${esc(Store.user.email || "")}</b></span><button class="btn" type="button" data-act="sign-out">로그아웃</button></div>` : ""}
+  </section>
+
+  <section class="block" aria-labelledby="hData">
+    <div class="block-head"><h2 id="hData">기록 관리</h2></div>
+    <p class="note">${MODE === "local"
+      ? "미리보기 모드라 기록은 이 기기의 브라우저에만 저장돼요. 백업 파일로 내보내 두면 가족 진도표로 옮길 수 있어요."
+      : "기록은 가족 모두에게 바로 반영돼요. 가끔 백업 파일로 내보내 두면 안심이에요. 미리보기에서 쓰던 기록은 백업 파일 가져오기로 옮길 수 있어요."}</p>
+    ${pendingImport ? `<div class="confirm"><p><b>${esc(pendingImport.name)}</b> 파일로 지금 기록을 모두 바꿀까요? ${MODE === "firebase" ? "가족 모두의 화면이 함께 바뀌고 " : ""}되돌릴 수 없어요.</p>
+      <div class="btnrow"><button class="btn btn-primary" type="button" data-act="import-yes">가져오기</button><button class="btn" type="button" data-act="import-no">취소</button></div></div>` : ""}
+    <div class="btnrow">
+      <button class="btn" type="button" data-act="export">백업 파일 내보내기</button>
+      <label class="btn" for="fImport" style="cursor:pointer">백업 파일 가져오기</label>
+      <input type="file" id="fImport" accept="application/json,.json" hidden>
+      ${state.meta.sample ? `<button class="btn" type="button" data-act="clear-sample">예시 지우기</button>` : (MODE === "local" ? `<button class="btn" type="button" data-act="load-sample">예시로 둘러보기</button>` : "")}
+    </div>
+    <div class="btnrow"><button class="btn btn-danger" type="button" data-act="reset" id="resetBtn">${resetArmed ? (MODE === "firebase" ? "한 번 더 누르면 가족 모두의 기록이 지워져요" : "한 번 더 누르면 모든 기록이 지워져요") : "모든 기록 지우기"}</button></div>
+  </section>`;
+}
+
+/* 강의 상세 시트 */
+const LEVEL_LABEL = {good:"잘 이해함", ok:"보통", review:"다시 볼 것"};
+const SUM_HINT = ["오늘 배운 핵심 개념", "꼭 기억할 규칙이나 공식", "새로 알게 됐거나 헷갈렸던 점"];
+function renderSheet(d){
+  if (sheetNo == null) return;
+  d = d || derive();
+  const l = LECTURES[sheetNo], r = rec(l.no), p = d.plan.get(l.no);
+  const qv = drafts[l.no + ":q"] ?? (r.q || ""), av = drafts[l.no + ":a"] ?? (r.a || "");
+  const saved = sumLines(l.no), sv = [0,1,2].map(i => drafts[l.no + ":s" + i] ?? saved[i]);
+  const prev = l.no > 0 ? l.no - 1 : null, next = l.no < TOTAL - 1 ? l.no + 1 : null;
+  $("#sheet").innerHTML = `
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-head">
+      <div style="min-width:0">
+        <div class="code">${l.no === 0 ? "OT" : l.no + "강"} ${l.code === "OT" ? "" : "[" + esc(l.code) + "]"} ${esc(MID_NAME[l.mid])}</div>
+        <h2 id="sheetTitle">${esc(lecTitle(l))}</h2>
+        <div class="meta"><span class="kind k-${l.kind}">${KIND_LABEL[l.kind]}</span><span>${esc(l.step)}</span><span>${fmtDur(l.sec)}</span>${p ? `<span>${esc(dLong(p))} 예정</span>` : ""}</div>
+      </div>
+      <button class="iconbtn" type="button" data-act="close" aria-label="닫기" id="sheetClose">${ICON.close}</button>
+    </div>
+
+    <div class="sec">
+      <button class="bigtoggle" type="button" data-act="sheet-done" aria-pressed="${!!r.done}"><span class="box">${ICON.check}</span>${r.done ? "수강 완료" : "수강 완료로 표시하기"}</button>
+      ${r.done ? `<div class="inline-date"><label for="fDoneAt">들은 날</label><input type="date" id="fDoneAt" value="${esc(r.doneAt || "")}"></div>` : ""}
+    </div>
+
+    <div class="sec">
+      <span class="lbl" id="lvLbl">이해도</span>
+      <div class="seg levels" style="--n:3" role="group" aria-labelledby="lvLbl">
+        ${["good","ok","review"].map(v => `<button type="button" data-act="level" data-v="${v}" aria-pressed="${r.level === v}">${LEVEL_LABEL[v]}</button>`).join("")}
+      </div>
+    </div>
+
+    ${needsWork(l) ? `<div class="sec">
+      <span class="lbl">교재</span>
+      <button class="bigtoggle" type="button" data-act="book" aria-pressed="${!!r.book}"><span class="box">${ICON.check}</span>${r.book ? "교재 문제 풀이 완료" : "교재 문제 다 풀었으면 누르기"}</button>
+    </div>
+
+    <div class="sec">
+      <span class="lbl" id="sumLbl">배운 점 3줄 요약</span>
+      <div class="sumlines" role="group" aria-labelledby="sumLbl">
+        ${[0,1,2].map(i => `<div class="sumline"><span class="sn" aria-hidden="true">${i+1}</span><input type="text" id="fS${i}" value="${esc(sv[i])}" maxlength="120" enterkeyhint="${i < 2 ? "next" : "done"}" placeholder="${SUM_HINT[i]}" aria-label="요약 ${i+1}번째 줄"></div>`).join("")}
+      </div>
+      <div class="btnrow" style="justify-content:space-between;align-items:center">
+        <span class="who-line">${sumCount(l.no) && r.sumAt ? esc(dShort(r.sumAt)) + "에 저장" : ""}</span>
+        <button class="btn" type="button" data-act="save-sum">요약 저장</button>
+      </div>
+    </div>` : ""}
+
+    <div class="sec field">
+      <label for="fQ">질문 메모</label>
+      <textarea id="fQ" placeholder="모르는 것, 헷갈리는 것을 적어 두세요" maxlength="1000">${esc(qv)}</textarea>
+      <div class="btnrow" style="justify-content:space-between;align-items:center">
+        <span class="who-line">${r.q && r.q.trim() && r.qAt ? esc(dShort(r.qAt)) + "에 저장" : ""}</span>
+        <button class="btn" type="button" data-act="save-q">질문 저장</button>
+      </div>
+    </div>
+
+    <div class="sec field">
+      <label for="fA">답변</label>
+      <textarea id="fA" placeholder="엄마나 아빠가 답을 달아 주는 칸이에요" maxlength="1000">${esc(av)}</textarea>
+      <div class="btnrow" style="justify-content:space-between;align-items:center">
+        <span class="who-line">${r.a && r.a.trim() && r.aAt ? esc(dShort(r.aAt)) + "에 저장" : ""}</span>
+        <button class="btn" type="button" data-act="save-a">답변 저장</button>
+      </div>
+    </div>
+
+    <a class="extlink" href="${COURSE_URL}" target="_blank" rel="noopener">${ICON.ext}강남인강에서 강좌 열기</a>
+
+    <div class="sh-nav">
+      <button class="btn" type="button" data-act="open" data-no="${prev ?? ""}" ${prev == null ? "disabled" : ""}>이전 강의</button>
+      <button class="btn" type="button" data-act="open" data-no="${next ?? ""}" ${next == null ? "disabled" : ""}>다음 강의</button>
+    </div>`;
+}
+function openSheet(no){
+  if (sheetNo == null) lastFocus = document.activeElement;
+  sheetNo = no;
+  renderSheet();
+  $("#sheet").hidden = false; $("#scrim").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#sheet").scrollTop = 0;
+  const c = $("#sheetClose"); if (c) c.focus({preventScroll:true});
+}
+function closeSheet(){
+  sheetNo = null;
+  $("#sheet").hidden = true; $("#scrim").hidden = true;
+  document.body.style.overflow = "";
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true});
+}
+
+/* 다시 그린 뒤에도 키보드 초점이 같은 버튼에 남도록 */
+function focusKey(el){
+  if (!el || el === document.body) return null;
+  if (el.id) return "#" + el.id;
+  const ds = el.dataset || {};
+  if (!ds.act && !ds.go) return null;
+  let k = ds.act ? `[data-act="${ds.act}"]` : `[data-go="${ds.go}"]`;
+  if (ds.v) k += `[data-v="${ds.v}"]`;
+  if (ds.no) k += `[data-no="${ds.no}"]`;
+  if (ds.unit) k += `[data-unit="${ds.unit}"]`;
+  if (ds.i) k += `[data-i="${ds.i}"]`;
+  return k;
+}
+/* 로그인 전이나 등록 안 된 계정일 때 보여 주는 화면 */
+const UA = navigator.userAgent || "";
+const IN_APP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|\bLine\/|DaumApps|everytimeApp/i.test(UA);
+const IN_KAKAO = /KAKAOTALK/i.test(UA);
+function renderGate(){
+  document.body.setAttribute("data-gate", "1");
+  $("#sampleBanner").hidden = true;
+  $("#brandMark").innerHTML = mollySVG(50, "cheer", true);
+  if (sheetNo != null) closeSheet();
+  const u = Store.user;
+  let html;
+  if (authState === "loading" || authState === "checking"){
+    html = `<section class="block gate"><p class="gate-wait">${authState === "loading" ? "불러오는 중이에요" : "가족 계정인지 확인하는 중이에요"}</p></section>`;
+  } else if (authState === "signedOut"){
+    html = `${cheerBlock("가족만 들어올 수 있어! 구글 계정으로 로그인해 줘", 50, "cheer", {noNext:true})}
+    <section class="block gate">
+      <h2>가족만 들어올 수 있어요</h2>
+      <p>딸, 엄마, 아빠의 구글 계정으로 로그인하면 같은 진도표를 함께 보고 체크할 수 있어요.</p>
+      ${IN_APP ? `<div class="gate-warn"><b>카카오톡 같은 앱 안에서 열면 구글 로그인이 막혀요.</b> 화면 메뉴에서 '다른 브라우저로 열기'를 눌러 크롬이나 사파리에서 열어 주세요.
+        ${IN_KAKAO ? `<a class="btn btn-block" href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}">기본 브라우저로 열기</a>` : ""}
+        <span class="gate-url">${esc(location.href)}</span></div>` : ""}
+      <button class="btn btn-primary btn-block" type="button" data-act="sign-in">구글 계정으로 로그인</button>
+    </section>`;
+  } else if (authState === "denied"){
+    html = `${cheerBlock("앗, 처음 보는 계정이야. 가족 계정으로 다시 와 줘", 50, "fired", {noNext:true})}
+    <section class="block gate">
+      <h2>등록되지 않은 계정이에요</h2>
+      <p><b>${esc(u && u.email || "")}</b> 계정은 이 진도표에 등록되어 있지 않아요. 로그아웃한 뒤 가족 계정으로 다시 로그인해 주세요.</p>
+      <button class="btn btn-primary btn-block" type="button" data-act="sign-out">로그아웃</button>
+    </section>`;
+  } else {
+    html = `<section class="block gate">
+      <h2>문제가 생겼어요</h2>
+      <p>${esc(authError || "잠시 뒤 다시 열어 주세요.")}</p>
+      <button class="btn btn-block" type="button" data-act="reload">다시 시도</button>
+    </section>`;
+  }
+  main.innerHTML = html;
+}
+
+function render(){
+  if (MODE === "firebase" && authState !== "ok"){ renderGate(); return; }
+  document.body.removeAttribute("data-gate");
+  if (!state) return;
+  const fk = focusKey(document.activeElement);
+  const sheetScroll = $("#sheet").scrollTop;
+  const d = derive();
+  $("#brandMark").innerHTML = mollySVG(d.doneSec / TOTAL_SEC * 100, "cheer", true);
+  $("#sampleBanner").hidden = !state.meta.sample;
+  main.innerHTML = view === "list" ? viewList(d) : view === "qna" ? viewQna(d) : view === "settings" ? viewSettings(d) : viewHome(d);
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.go === view ? "page" : "false"));
+  const qb = $("#qBadge"); qb.hidden = !d.pendingQ; qb.textContent = d.pendingQ;
+  if (sheetNo != null){ renderSheet(d); $("#sheet").scrollTop = sheetScroll; }
+  if (fk){ try { const el = document.querySelector(fk); if (el && !el.disabled) el.focus({preventScroll:true}); } catch(e){} }
+}
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* =========================================================
+   8. 예시 데이터 (화면 확인용, 진짜 기록이 아님)
+   ========================================================= */
+function sampleState(){
+  const t = today();
+  const st = defaultState();
+  st.meta.sample = true;
+  st.settings = {...st.settings, start:addDays(t, -24), target:addDays(t, 62), days:[1,2,3,4,5], mode:"time",
+    off:[{from:addDays(t, 24), to:addDays(t, 27), label:"가족 여행"}]};
+  const P = buildPlan(st.settings);
+  const before = LECTURES.filter(l => P.plan.get(l.no) && P.plan.get(l.no) < t).map(l => l.no);
+  const doneList = before.slice(0, Math.max(0, before.length - 1));
+  const levels = {5:"review", 9:"review", 7:"ok", 12:"ok", 3:"ok"};
+  doneList.forEach((no, i) => {
+    st.lectures[no] = {done:true, doneAt:P.plan.get(no), level:levels[no] || "good", book:i < doneList.length - 2, updatedAt:Date.now()};
+  });
+  const sm = (no, lines) => { if (st.lectures[no]) Object.assign(st.lectures[no], {sum:[...lines, "", "", ""].slice(0, 3), sumAt:st.lectures[no].doneAt}); };
+  sm(1, ["화학은 식량, 의류, 주거 문제를 해결하는 데 기여했다.", "하버와 보슈가 암모니아를 대량으로 합성해 비료를 만들 수 있게 되었다.", "나일론 같은 합성 섬유 덕분에 옷감을 싸고 튼튼하게 만들 수 있게 되었다."]);
+  sm(4, ["몰은 입자 수를 세는 묶음 단위이다.", "1몰은 입자 6.02×10²³개이다.", "원자량에 g을 붙인 질량이 그 원자 1몰의 질량이다."]);
+  sm(6, ["몰 질량을 이용하면 질량과 몰 수를 서로 바꿀 수 있다."]);
+  sm(8, ["화학 반응식은 반응물과 생성물을 화학식으로 나타낸 것이다.", "반응 전후에 원자의 종류와 수가 같도록 계수를 맞춘다.", "계수비는 반응하는 물질의 몰비와 같다."]);
+  const qd = (no, q, a) => {
+    if (!st.lectures[no]) return;
+    Object.assign(st.lectures[no], {q, qAt:st.lectures[no].doneAt});
+    if (a) Object.assign(st.lectures[no], {a, aAt:addDays(st.lectures[no].doneAt, 2)});
+  };
+  qd(5, "몰 질량 문제에서 단위를 g으로 쓸 때랑 g/mol로 쓸 때가 헷갈려요.", "주말에 교재 예제 같이 풀어 보면서 정리하자.");
+  qd(9, "계수 맞추는 문제에서 미지수를 어떻게 놓는지 다시 설명해 줄 수 있어요?", "");
+  return st;
+}
+
+/* =========================================================
+   9. 이벤트
+   ========================================================= */
+function go(v){
+  view = v;
+  try { if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v); } catch(e){}
+  closeSheetIfOpen(); render(); window.scrollTo(0, 0);
+}
+function closeSheetIfOpen(){ if (sheetNo != null) closeSheet(); }
+/* '전체'에서는 다 들은 단원을 접고, 다른 거르기에서는 모두 펼쳐서 결과가 숨지 않게 */
+function setFilter(v){ listFilter = v; collapsed = new Set(); collapseInit = v !== "all"; }
+
+document.addEventListener("click", async e => {
+  const goEl = e.target.closest("[data-go]");
+  if (goEl){ go(goEl.dataset.go); return; }
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const act = el.dataset.act, no = el.dataset.no !== undefined && el.dataset.no !== "" ? Number(el.dataset.no) : null;
+  // 로그인 관련 동작은 기록이 없어도 처리
+  if (act === "sign-in"){ Store.signIn && Store.signIn(); return; }
+  if (act === "sign-out"){ Store.signOut && Store.signOut(); return; }
+  if (act === "reload"){ location.reload(); return; }
+  if (!state) return;
+  const s = state.settings;
+  switch (act){
+    case "open": if (no != null) openSheet(no); break;
+    case "import-yes": {
+      if (!pendingImport) break;
+      const dataIn = pendingImport.data; pendingImport = null;
+      await Store.replaceAll(dataIn); setFilter(listFilter); render(); toast("백업 파일을 가져왔어요"); break;
+    }
+    case "import-no": pendingImport = null; render(); break;
+    case "cheer-next": cheerIdx++; cheerPop = true; render(); break;
+    case "close": closeSheet(); break;
+    case "toggle-done": {
+      if (isDone(no)){ await Store.saveLecture(no, {done:false, doneAt:null}); toast(`${no === 0 ? "OT" : no + "강"} 완료를 취소했어요`); }
+      else { await Store.saveLecture(no, {done:true, doneAt:today()}); toast(no === 0 ? "OT 완료!" : `${no}강 완료! 이해도와 배운 점을 남겨 주세요`); openSheet(no); }
+      break;
+    }
+    case "sheet-done": {
+      const n = sheetNo;
+      if (isDone(n)) await Store.saveLecture(n, {done:false, doneAt:null});
+      else { await Store.saveLecture(n, {done:true, doneAt:today()}); toast("수강 완료로 표시했어요"); }
+      break;
+    }
+    case "level": {
+      const v = el.dataset.v, cur = rec(sheetNo).level;
+      await Store.saveLecture(sheetNo, {level: cur === v ? null : v});
+      break;
+    }
+    case "book": await Store.saveLecture(sheetNo, {book: !rec(sheetNo).book}); break;
+    case "save-sum": await saveSummary(); break;
+    case "goto-filter": setFilter(el.dataset.v); go("list"); break;
+    case "save-q": {
+      const v = $("#fQ").value.trim();
+      delete drafts[sheetNo + ":q"];
+      await Store.saveLecture(sheetNo, {q:v, qAt:today()});
+      toast(v ? "질문을 저장했어요" : "질문을 지웠어요"); break;
+    }
+    case "save-a": {
+      const v = $("#fA").value.trim();
+      delete drafts[sheetNo + ":a"];
+      await Store.saveLecture(sheetNo, {a:v, aAt:today()});
+      toast(v ? "답변을 저장했어요" : "답변을 지웠어요"); break;
+    }
+    case "filter": setFilter(el.dataset.v); render(); break;
+    case "collapse": { const u = el.dataset.unit; collapsed.has(u) ? collapsed.delete(u) : collapsed.add(u); render(); break; }
+    case "day": {
+      const v = Number(el.dataset.v);
+      const days = s.days.includes(v) ? s.days.filter(x => x !== v) : [...s.days, v].sort();
+      await Store.saveSettings({days}); break;
+    }
+    case "mode": await Store.saveSettings({mode:el.dataset.v}); break;
+    case "off-add": {
+      const from = $("#fOffFrom").value, to = $("#fOffTo").value || from, label = $("#fOffLabel").value.trim();
+      if (!isDate(from)){ toast("쉬는 기간의 시작 날짜를 골라 주세요"); return; }
+      if (to < from){ toast("끝 날짜가 시작 날짜보다 앞서 있어요"); return; }
+      await Store.saveSettings({off:[...s.off, {from, to, label}].sort((a, b) => a.from.localeCompare(b.from))});
+      toast("쉬는 기간을 추가했어요"); break;
+    }
+    case "off-del": { const i = Number(el.dataset.i); await Store.saveSettings({off:s.off.filter((_, j) => j !== i)}); break; }
+    case "rebase": {
+      const done = LECTURES.filter(l => isDone(l.no)).map(l => l.no);
+      await Store.saveSettings({rebase:{date:today(), done}});
+      toast("남은 강의를 오늘부터 다시 나눴어요"); break;
+    }
+    case "unrebase": await Store.saveSettings({rebase:null}); toast("처음 일정으로 되돌렸어요"); break;
+    case "load-sample": if (MODE !== "local") break; await Store.replaceAll(sampleState()); setFilter("all"); go("home"); toast("예시 데이터를 불러왔어요"); break;
+    case "clear-sample": await Store.replaceAll(defaultState()); setFilter("all"); toast("예시를 지웠어요. 이제 시작해 볼까요?"); break;
+    case "export": {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = `완자화학-진도-${today()}.json`;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      } catch(err){ toast("이 화면에서는 내보내기를 할 수 없어요"); }
+      break;
+    }
+    case "reset": {
+      if (!resetArmed){ resetArmed = true; render(); clearTimeout(resetTimer); resetTimer = setTimeout(() => { resetArmed = false; render(); }, 4000); }
+      else { resetArmed = false; clearTimeout(resetTimer); await Store.replaceAll(defaultState()); setFilter("all"); toast("모든 기록을 지웠어요"); }
+      break;
+    }
+  }
+});
+
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.id === "fStart"){ await Store.saveSettings({start:t.value, rebase:null}); }
+  else if (t.id === "fTarget"){ await Store.saveSettings({target:t.value}); }
+  else if (t.id === "fDoneAt" && sheetNo != null && isDate(t.value)){ await Store.saveLecture(sheetNo, {doneAt:t.value}); toast("들은 날을 바꿨어요"); }
+  else if (t.id === "fImport" && t.files && t.files[0]){
+    const f = t.files[0];
+    try {
+      const data = JSON.parse(await f.text());
+      if (!data || typeof data !== "object" || !data.lectures || !data.settings) throw new Error("bad");
+      pendingImport = {data, name:f.name}; render();
+    } catch(err){ toast("이 파일은 진도표 백업 파일이 아니에요"); }
+    t.value = "";
+  }
+});
+async function saveSummary(){
+  if (sheetNo == null || !$("#fS0")) return;
+  const lines = [0,1,2].map(i => $("#fS" + i).value.trim());
+  [0,1,2].forEach(i => delete drafts[sheetNo + ":s" + i]);
+  await Store.saveLecture(sheetNo, {sum:lines, sumAt:today()});
+  const n = lines.filter(Boolean).length;
+  toast(n === 3 ? "배운 점 3줄을 저장했어요" : n ? `요약 ${n}줄을 저장했어요. ${3 - n}줄 남았어요` : "요약을 지웠어요");
+}
+document.addEventListener("input", e => {
+  if (sheetNo == null) return;
+  const id = e.target.id;
+  if (id === "fQ") drafts[sheetNo + ":q"] = e.target.value;
+  if (id === "fA") drafts[sheetNo + ":a"] = e.target.value;
+  if (/^fS[0-2]$/.test(id)) drafts[sheetNo + ":s" + id[2]] = e.target.value;
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sheetNo != null){ closeSheet(); return; }
+  // 요약 칸에서 Enter: 다음 줄로, 마지막 줄이면 저장 (한글 조합 중에는 무시)
+  const id = e.target && e.target.id;
+  if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229 && /^fS[0-2]$/.test(id || "")){
+    e.preventDefault();
+    const i = Number(id[2]);
+    if (i < 2) $("#fS" + (i + 1)).focus(); else saveSummary();
+  }
+});
+$("#scrim").addEventListener("click", closeSheet);
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if (["home","list","qna","settings"].includes(h) && h !== view){ view = h; closeSheetIfOpen(); render(); window.scrollTo(0, 0); }
+});
+
+/* =========================================================
+   10. 시작
+   ========================================================= */
+(function boot(){
+  const h = location.hash.slice(1);
+  if (["home","list","qna","settings"].includes(h)) view = h;
+  Store.init(
+    next => { state = next; cheerIdx = 0; render(); },
+    (st, msg) => {
+      authState = st; authError = msg || "";
+      if (st === "signedOut" || st === "denied") state = null;
+      if (st !== "ok") render();
+    }
+  );
+  // 자정이 지나면 '오늘' 기준을 새로 계산
+  let day = today();
+  setInterval(() => { if (today() !== day){ day = today(); render(); } }, 60000);
+})();
+</script>
+</body>
+</html>
